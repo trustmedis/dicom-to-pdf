@@ -6,7 +6,7 @@ compatibility_date = "2026-12-14"
 # Create once:  wrangler r2 bucket create dicom-pdf-converted
 [[r2_buckets]]
 binding = "PDF_BUCKET"
-bucket_name = "dicom-pdf-converted"
+bucket_name = "dicom-pdf-temp"
 
 [vars]
 # Public base URL for file_url in the /convert response.

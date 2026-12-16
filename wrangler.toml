@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-12-14"
 
 # R2 bucket for cache + storage of converted PDFs.
-# Create once:  wrangler r2 bucket create dicom-pdf-converted
+# Create once:  wrangler r2 bucket create dicom-pdf-temp
 [[r2_buckets]]
 binding = "PDF_BUCKET"
 bucket_name = "dicom-pdf-temp"

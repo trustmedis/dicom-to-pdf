@@ -87,7 +87,7 @@ Streams a stored PDF from R2 with `content-type: application/pdf` and
 
 | Setting | Description |
 |---|---|
-| `[[r2_buckets]] binding = "PDF_BUCKET"` | R2 bucket for cache/storage of converted PDFs. Create once: `wrangler r2 bucket create dicom-pdf-converted` |
+| `[[r2_buckets]] binding = "PDF_BUCKET"` | R2 bucket for cache/storage of converted PDFs. Create once: `wrangler r2 bucket create dicom-pdf-temp` |
 | `[vars] PUBLIC_BASE_URL` | Optional. Public base URL for `file_url` (e.g. `https://pub-xxxx.r2.dev` or a custom domain fronting the bucket). Unset → worker `/pdf/` route is used |
 | `[vars] ALLOWED_HOSTS` | Optional. Comma-separated hostname whitelist for the `url` param (SSRF guard). Unset → any host is allowed |
 
@@ -116,7 +116,7 @@ curl http://localhost:8787/pdf/1.2.3.pdf -o out.pdf
 
 ```bash
 pnpm exec wrangler login                                   # first time
-pnpm exec wrangler r2 bucket create dicom-pdf-converted    # first time
+pnpm exec wrangler r2 bucket create dicom-pdf-temp         # first time
 pnpm deploy
 ```
 

@@ -1,0 +1,19 @@
+name = "dicom-pdf-converter"
+main = "src/index.ts"
+compatibility_date = "2026-12-14"
+
+# R2 bucket for cache + storage of converted PDFs.
+# Create once:  wrangler r2 bucket create dicom-pdf-converted
+[[r2_buckets]]
+binding = "PDF_BUCKET"
+bucket_name = "dicom-pdf-converted"
+
+[vars]
+# Public base URL for file_url in the /convert response.
+# Empty: file_url points at the worker route GET /pdf/{oid}.pdf.
+# Set (e.g. public R2 bucket / custom domain): file_url = PUBLIC_BASE_URL/converted/{oid}.pdf
+# PUBLIC_BASE_URL = "https://pub-xxxx.r2.dev"
+
+# Comma-separated whitelist of hostnames allowed in the `url` param (anti-SSRF).
+# Empty/unset = allow all hosts.
+# ALLOWED_HOSTS = "pacs.example.com,storage.example.com"

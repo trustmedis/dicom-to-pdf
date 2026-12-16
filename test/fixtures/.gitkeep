@@ -1,0 +1,2 @@
+# Place sample .dcm files here to enable real-file tests (gitignored).
+# Expected name for the bundled tests: encapsulated-pdf.dcm
